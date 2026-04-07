@@ -1,0 +1,21 @@
+# PlatformIO
+.pio
+.pioenvs
+
+# IDE / 本地
+.vscode/.browse.c_cpp*
+.cursor/
+
+# 固件产物
+*.elf
+*.map
+!fonts/notes_zh.map
+
+# 文泉驿 BDF（自备）
+vendor/wenquanyi_10pt.bdf
+
+# 子模块 vendor/u8g2 由 Git 跟踪，勿忽略整个目录。
+# 仅忽略在本机编译 bdfconv 产生的未跟踪文件：
+vendor/u8g2/tools/font/bdfconv/*.o
+vendor/u8g2/tools/font/bdfconv/bdfconv
+vendor/u8g2/tools/font/bdfconv/bdfconv.exe

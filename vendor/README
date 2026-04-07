@@ -1,0 +1,17 @@
+u8g2 为 **Git 子模块**，路径：`vendor/u8g2`（见仓库根目录 `.gitmodules`）。
+
+克隆本仓库后执行：
+
+```bash
+git submodule update --init --recursive
+```
+
+浅克隆（若 Git 支持）：
+
+```bash
+git submodule update --init --recursive --depth 1
+```
+
+bdfconv：`vendor/u8g2/tools/font/bdfconv/` 下 `make` / `mingw32-make`。
+
+BDF 仍放在 `vendor/wenquanyi_10pt.bdf`（本路径在 `.gitignore` 中）。

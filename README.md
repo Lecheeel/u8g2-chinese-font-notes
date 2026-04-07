@@ -2,9 +2,11 @@
 
 ## 依赖
 
-1. 将 u8g2 源码置于 `vendor/u8g2-master`（或 `vendor/u8g2`，与 `build_font.sh` 默认一致；上述目录已列入 `.gitignore`，不提交）
-2. 自备 `wenquanyi_10pt.bdf` → `vendor/wenquanyi_10pt.bdf`
-3. `cd vendor/u8g2-master/tools/font/bdfconv && mingw32-make`（或 `make`），得到 `bdfconv` / `bdfconv.exe`
+1. **u8g2 子模块**（`vendor/u8g2`，与 `fonts/build_font.sh` 默认一致）  
+   - 克隆时一并拉取：`git clone --recurse-submodules <本仓库 URL>`  
+   - 若已克隆未带子模块：`git submodule update --init --recursive`（可选加 `--depth 1` 浅克隆子模块）
+2. 自备 `wenquanyi_10pt.bdf` → `vendor/wenquanyi_10pt.bdf`（该文件在 `.gitignore` 中，不提交）
+3. `cd vendor/u8g2/tools/font/bdfconv && mingw32-make`（或 `make`），得到 `bdfconv` / `bdfconv.exe`
 
 ## 新字的码点 `$XXXX` 怎么写
 
@@ -16,7 +18,7 @@
 
 - **`platformio.ini` 的 `lib_deps` U8g2**：固件只用它做 **显示 API**（`U8g2lib`、`setFont`、`drawUTF8` 等），不依赖其内置的 `wqy*_chinese*` 等整段中文字库来显示你的界面。
 - **`src/u8g2_font_wqy13_t_notes.c`**：由 **本仓库 BDF + `bdfconv` + `notes_zh.map`** 生成，字形数据只含码表中的字。
-- **`vendor/u8g2-master`**：仅用于在本机 **编译 `bdfconv`**；与 PIO 拉取的 U8g2 库 **可不同版本**，只要 `tools/font/bdfconv` 能编过即可。
+- **`vendor/u8g2`（子模块）**：仅用于在本机 **编译 `bdfconv`**；与 PIO 拉取的 U8g2 库 **可不同版本**，只要 `tools/font/bdfconv` 能编过即可。
 
 ## 生成字库
 
